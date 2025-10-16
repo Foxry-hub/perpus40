@@ -33,6 +33,14 @@
                                 @enderror
                             </div>
                             <div class="col-md-6">
+                                <label for="publisher" class="form-label">Penerbit</label>
+                                <input type="text" class="form-control @error('publisher') is-invalid @enderror"
+                                    id="publisher" name="publisher" value="{{ old('publisher') }}">
+                                @error('publisher')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
                                 <label for="category_id" class="form-label">Kategori</label>
                                 <select class="form-select @error('category_id') is-invalid @enderror"
                                     id="category_id" name="category_id" required>
@@ -44,6 +52,15 @@
                                     @endforeach
                                 </select>
                                 @error('category_id')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-6">
+                                <label for="year_published" class="form-label">Tahun Terbit</label>
+                                <input type="number" class="form-control @error('year_published') is-invalid @enderror"
+                                    id="year_published" name="year_published" value="{{ old('year_published') }}" 
+                                    min="1000" max="{{ date('Y') }}">
+                                @error('year_published')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
@@ -74,7 +91,7 @@
                                 @enderror
                             </div>
                             <div class="col-md-12">
-                                <label for="description" class="form-label">Deskripsi</label>
+                                <label for="description" class="form-label">Sinopsis</label>
                                 <textarea class="form-control @error('description') is-invalid @enderror"
                                     id="description" name="description" rows="3">{{ old('description') }}</textarea>
                                 @error('description')
@@ -159,6 +176,18 @@
                                 <div class="mb-3">
                                     <label for="author{{ $book->id }}" class="form-label">Penulis</label>
                                     <input type="text" class="form-control" id="author{{ $book->id }}" name="author" value="{{ $book->author }}" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="publisher{{ $book->id }}" class="form-label">Penerbit</label>
+                                    <input type="text" class="form-control" id="publisher{{ $book->id }}" name="publisher" value="{{ $book->publisher }}">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="year_published{{ $book->id }}" class="form-label">Tahun Terbit</label>
+                                    <input type="number" class="form-control" id="year_published{{ $book->id }}" name="year_published" value="{{ $book->year_published }}" min="1000" max="{{ date('Y') }}">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="isbn{{ $book->id }}" class="form-label">ISBN</label>
+                                    <input type="text" class="form-control" id="isbn{{ $book->id }}" name="isbn" value="{{ $book->isbn }}">
                                 </div>
                                 <div class="mb-3">
                                     <label for="category_id{{ $book->id }}" class="form-label">Kategori</label>

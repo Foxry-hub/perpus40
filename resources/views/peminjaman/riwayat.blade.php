@@ -55,15 +55,18 @@
                                 <td>{{ \Carbon\Carbon::parse($loan->due_date)->format('d/m/Y') }}</td>
                                 <td>{{ $loan->returned_at ? \Carbon\Carbon::parse($loan->returned_at)->format('d/m/Y') : '-' }}</td>
                                 <td>
-                                            <td>
-                                @if($loan->status === 'dikembalikan')
+                                @if($loan->status === 'returned')
                                     <span class="badge bg-success">Dikembalikan</span>
-                                @else
-                                    @if(\Carbon\Carbon::parse($loan->due_date)->isPast() && $loan->status === 'dipinjam')
+                                @elseif($loan->status === 'borrowed')
+                                    @if(\Carbon\Carbon::parse($loan->due_date)->isPast())
                                         <span class="badge bg-danger">Terlambat</span>
                                     @else
                                         <span class="badge bg-warning">Dipinjam</span>
                                     @endif
+                                @elseif($loan->status === 'pending')
+                                    <span class="badge bg-info">Menunggu</span>
+                                @elseif($loan->status === 'rejected')
+                                    <span class="badge bg-danger">Ditolak</span>
                                 @endif
                             </td>
                             @if(auth()->user()->role === 'admin')
@@ -72,9 +75,11 @@
                                         <form action="{{ route('peminjaman.update', $loan->id) }}" method="POST" class="d-inline">
                                             @csrf
                                             @method('PUT')
+                                            <input type="hidden" name="action" value="return">
                                             <button type="submit" class="btn btn-success btn-sm" onclick="return confirm('Apakah Anda yakin buku ini telah dikembalikan?')">
                                                 <i class="fas fa-check-circle me-1"></i>Selesai
-                                            </form>
+                                            </button>
+                                        </form>
                                     @endif
                                 </td>
                             @endif

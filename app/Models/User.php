@@ -22,6 +22,7 @@ class User extends Authenticatable
     'email',
     'password',
     'role', // <-- TAMBAHKAN INI
+    'is_complete',
 ];
 
     /**
@@ -46,5 +47,44 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
-    public function loans() { return $this->hasMany(Loan::class); }
+    public function loans() { 
+        return $this->hasMany(Loan::class); 
+    }
+
+    public function profile()
+    {
+        return $this->hasOne(UserProfile::class);
+    }
+
+    /**
+     * Get all book ratings by this user.
+     */
+    public function ratings()
+    {
+        return $this->hasMany(BookRating::class);
+    }
+
+    /**
+     * Get all book comments by this user.
+     */
+    public function comments()
+    {
+        return $this->hasMany(BookComment::class);
+    }
+
+    /**
+     * Get all notifications for this user.
+     */
+    public function notifications()
+    {
+        return $this->hasMany(Notification::class)->orderBy('created_at', 'desc');
+    }
+
+    /**
+     * Get unread notifications count
+     */
+    public function unreadNotificationsCount()
+    {
+        return $this->notifications()->where('is_read', false)->count();
+    }
 }

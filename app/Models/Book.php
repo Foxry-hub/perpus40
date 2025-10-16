@@ -17,7 +17,9 @@ class Book extends Model
     protected $fillable = [
         'title',
         'author',
-        'synopsis',
+        'publisher',
+        'isbn',
+        'description',
         'stock',
         'cover_image',
         'year_published',
@@ -38,5 +40,29 @@ class Book extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * Get the ratings for the book.
+     */
+    public function ratings()
+    {
+        return $this->hasMany(BookRating::class);
+    }
+
+    /**
+     * Get the comments for the book.
+     */
+    public function comments()
+    {
+        return $this->hasMany(BookComment::class);
+    }
+
+    /**
+     * Get the average rating for the book.
+     */
+    public function getAverageRatingAttribute()
+    {
+        return $this->ratings()->avg('rating') ?? 0;
     }
 }

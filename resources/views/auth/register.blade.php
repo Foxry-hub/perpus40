@@ -52,6 +52,13 @@
             border-top-right-radius: 10px;
             border-bottom-right-radius: 10px;
         }
+
+        .form-control:focus {
+            box-shadow: none !important;
+            outline: none !important;
+            border-color: #dee2e6 !important;
+        }
+
         .password-toggle:hover {
             background: #e9ecef;
         }

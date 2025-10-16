@@ -71,11 +71,28 @@
                         </p>
                         <small class="text-muted">ISBN: {{ $book->isbn ?? 'N/A' }}</small>
                     </div>
-                    <div class="card-footer bg-transparent">
+                    <div class="card-footer bg-transparent d-flex flex-column gap-2">
                         <a href="{{ route('buku.show', $book->id) }}" 
                            class="btn btn-outline-primary btn-sm w-100">
                             <i class="fas fa-info-circle me-1"></i>Detail Buku
                         </a>
+                        
+                        @auth
+                            @if($book->stock > 0 && auth()->user()->role === 'peminjam')
+                                <form action="{{ route('buku.pinjam', $book->id) }}" method="POST" class="d-inline">
+                                    @csrf
+                                    <button type="submit" 
+                                            class="btn btn-success btn-sm w-100"
+                                            onclick="return confirm('Apakah Anda yakin ingin meminjam buku ini?')">
+                                        <i class="fas fa-book-reader me-1"></i>Pinjam Buku
+                                    </button>
+                                </form>
+                            @elseif($book->stock <= 0)
+                                <button class="btn btn-danger btn-sm w-100" disabled>
+                                    <i class="fas fa-times-circle me-1"></i>Stok Habis
+                                </button>
+                            @endif
+                        @endauth
                     </div>
                 </div>
             </div>

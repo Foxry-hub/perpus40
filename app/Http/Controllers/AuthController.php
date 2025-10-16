@@ -25,11 +25,17 @@ class AuthController extends Controller
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        // 2. Buat user baru
+        // 2. Buat user baru dengan role default 'peminjam'
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password), // Enkripsi password
+            'role' => 'peminjam', // Set role default
+        ]);
+
+        // Create empty profile
+        $user->profile()->create([
+            'is_complete' => false
         ]);
 
         // 3. Login user secara otomatis
